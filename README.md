@@ -34,7 +34,7 @@ pytest --cov=sentinelflow --cov-report=term-missing
 sentinelflow demo --rows 5000 --seed 42
 ```
 
-The demo writes scored CSV and JSON metrics under artifacts/. Metrics are synthetic demonstration results, not real-world performance evidence.
+The demo writes scored CSV and JSON metrics under `artifacts/`. Metrics are synthetic demonstration results, not real-world performance evidence.
 
 ## Ingest sensor telemetry
 
@@ -57,6 +57,26 @@ sentinelflow score --input artifacts/zeek-flows.csv --baseline benign-baseline.c
 ```
 
 See [sensor ingestion details](docs/INGESTION.md) for field mappings, caveats, and source-format references.
+
+## FortressLab project suite
+
+This repository also includes [FortressLab](fortresslab/README.md), a separately installable, local-first suite of ten tools:
+
+- Transaction fraud triage and explainable linear-model output.
+- Static cloud posture checks and DevSecOps secret scanning.
+- Mini-SIEM event correlation and offline phishing triage.
+- Passive web response auditing and offline Nmap XML parsing.
+- Read-only IT operations recommendations and GRC evidence tracking.
+
+FortressLab has its own environment, CLI, documentation, sample datasets, unit tests and GitHub Actions workflow. Its rules-based checks are not production ML models, active scanners, automatic response systems, or compliance certifications.
+
+Run it from the `fortresslab/` directory:
+
+```bash
+python -m pip install -e '.[dev]'
+fortresslab --help
+pytest --cov=fortresslab --cov-report=term-missing
+```
 
 ## Canonical flow fields
 
