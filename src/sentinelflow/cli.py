@@ -68,7 +68,14 @@ def run_csv(args: argparse.Namespace) -> int:
     flows, report = validate_flows(raw, strict=args.strict)
     baseline, baseline_report = validate_flows(baseline_raw, strict=True)
     if "label" in baseline.columns:
-        baseline = baseline.loc[baseline["label"].astype(str).str.lower() == "benign"]
+        labels = baseline["label"].astype("string").str.strip().str.casefold()
+        baseline = baseline.loc[labels == "benign"].copy()
+        if baseline.empty:
+            raise ValueError("Baseline CSV contains no rows labelled 'benign'.")
+    if len(baseline) < 20:
+        raise ValueError(
+            f"At least 20 benign baseline flows are required; found {len(baseline)}."
+        )
     detector = SentinelDetector(contamination=args.contamination).fit(baseline)
     result = detector.predict(flows)
     output = Path(args.output)
