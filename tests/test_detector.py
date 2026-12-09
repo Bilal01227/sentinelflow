@@ -52,3 +52,10 @@ def test_detector_rejects_contaminated_labelled_baseline():
     data = generate_flows(100, attack_fraction=0.2)
     with pytest.raises(ValueError, match="only benign-labelled"):
         SentinelDetector().fit(data)
+
+
+def test_detector_normalizes_benign_label_whitespace_and_case():
+    data = generate_flows(30, attack_fraction=0)
+    data["label"] = "  BENIGN  "
+    detector = SentinelDetector().fit(data)
+    assert detector is not None

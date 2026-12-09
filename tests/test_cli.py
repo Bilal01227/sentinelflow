@@ -51,3 +51,75 @@ def test_run_ingest_writes_normalized_csv(tmp_path):
     )
     assert code == 0
     assert output.exists()
+
+
+def test_csv_scoring_normalizes_benign_baseline_labels(tmp_path):
+
+    from sentinelflow.simulator import generate_flows
+
+    baseline = generate_flows(40, seed=21, attack_fraction=0)
+    baseline["label"] = " Benign "
+    evaluation = generate_flows(60, seed=22, attack_fraction=0.1)
+    baseline_path = tmp_path / "baseline.csv"
+    input_path = tmp_path / "evaluation.csv"
+    output_path = tmp_path / "alerts.csv"
+    baseline.to_csv(baseline_path, index=False)
+    evaluation.to_csv(input_path, index=False)
+
+    code = run_csv(
+        Namespace(
+            input=str(input_path),
+            baseline=str(baseline_path),
+            output=str(output_path),
+            contamination=0.04,
+            strict=False,
+        )
+    )
+    assert code == 0
+    assert output_path.exists()
+
+
+def test_csv_scoring_explains_missing_benign_baseline(tmp_path):
+
+    from sentinelflow.simulator import generate_flows
+
+    baseline = generate_flows(40, seed=31, attack_fraction=0)
+    baseline["label"] = "suspicious"
+    evaluation = generate_flows(30, seed=32, attack_fraction=0)
+    baseline_path = tmp_path / "baseline.csv"
+    input_path = tmp_path / "evaluation.csv"
+    baseline.to_csv(baseline_path, index=False)
+    evaluation.to_csv(input_path, index=False)
+
+    with pytest.raises(ValueError, match="no rows labelled 'benign'"):
+        run_csv(
+            Namespace(
+                input=str(input_path),
+                baseline=str(baseline_path),
+                output=str(tmp_path / "alerts.csv"),
+                contamination=0.04,
+                strict=False,
+            )
+        )
+
+
+def test_csv_scoring_explains_too_small_benign_baseline(tmp_path):
+    from sentinelflow.simulator import generate_flows
+
+    baseline = generate_flows(19, seed=41, attack_fraction=0)
+    evaluation = generate_flows(30, seed=42, attack_fraction=0)
+    baseline_path = tmp_path / "baseline.csv"
+    input_path = tmp_path / "evaluation.csv"
+    baseline.to_csv(baseline_path, index=False)
+    evaluation.to_csv(input_path, index=False)
+
+    with pytest.raises(ValueError, match="At least 20 benign baseline flows"):
+        run_csv(
+            Namespace(
+                input=str(input_path),
+                baseline=str(baseline_path),
+                output=str(tmp_path / "alerts.csv"),
+                contamination=0.04,
+                strict=False,
+            )
+        )

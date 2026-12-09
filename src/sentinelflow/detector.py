@@ -50,7 +50,7 @@ class SentinelDetector:
         if baseline.empty:
             raise ValueError("Baseline cannot be empty")
         if "label" in baseline.columns:
-            labels = baseline["label"].astype("string").str.lower()
+            labels = baseline["label"].astype("string").str.strip().str.casefold()
             if not labels.eq("benign").all():
                 raise ValueError("Training baseline must contain only benign-labelled flows")
         if len(baseline) < 20:
