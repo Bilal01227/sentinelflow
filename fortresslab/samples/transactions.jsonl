@@ -1,0 +1,2 @@
+{"transaction_id":"DEMO-001","amount":9200,"transactions_1h":6,"failed_attempts_24h":5,"new_device":true,"country_change":true,"account_age_days":1,"minutes_since_previous":0.5}
+{"transaction_id":"DEMO-002","amount":42,"transactions_1h":1,"failed_attempts_24h":0,"new_device":false,"country_change":false,"account_age_days":800,"minutes_since_previous":90}
