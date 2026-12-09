@@ -5,7 +5,8 @@ import json
 import math
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 IGNORED_DIRS = {
     ".git", ".hg", ".svn", ".venv", "venv", "node_modules", "dist", "build",
