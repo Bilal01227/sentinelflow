@@ -39,7 +39,7 @@ def analyze_events(
     parsed.sort(key=lambda item: (item[0], item[3]))
     findings: list[Finding] = []
     by_source: dict[str, list[datetime]] = defaultdict(list)
-    for timestamp, event_type, source_ip, _index, event in parsed:
+    for timestamp, event_type, source_ip, _index, _event in parsed:
         if event_type in FAILED_EVENTS and source_ip != "unknown":
             by_source[source_ip].append(timestamp)
         if event_type in CRITICAL_EVENTS:
