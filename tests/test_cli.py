@@ -54,7 +54,6 @@ def test_run_ingest_writes_normalized_csv(tmp_path):
 
 
 def test_csv_scoring_normalizes_benign_baseline_labels(tmp_path):
-    import pandas as pd
 
     from sentinelflow.simulator import generate_flows
 
@@ -81,7 +80,6 @@ def test_csv_scoring_normalizes_benign_baseline_labels(tmp_path):
 
 
 def test_csv_scoring_explains_missing_benign_baseline(tmp_path):
-    import pandas as pd
 
     from sentinelflow.simulator import generate_flows
 
