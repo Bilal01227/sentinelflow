@@ -63,6 +63,9 @@ def test_duplicate_columns_rejected():
 
 def test_count_features_must_be_integers():
     data = generate_flows(30)
+    # Use a floating dtype before assigning a fractional value. Newer pandas
+    # releases correctly reject writing a float into an integer-typed column.
+    data["packets"] = data["packets"].astype(float)
     data.loc[0, "packets"] = 1.5
     clean, report = validate_flows(data)
     assert len(clean) == 29
